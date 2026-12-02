@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny Plot — a tiny garden game</title>
+<style>
+  body { margin: 0; background: #1d4d24; font-family: sans-serif; }
+  #wrap { width: 1280px; margin: 0 auto; }
+  canvas { display: block; width: 1280px; height: 720px; background: #a8d98a; }
+  #hint { color: #ffffff; text-align: center; padding: 10px; font-size: 18px; }
+  #endday { display: block; margin: 0 auto 12px; font-size: 22px; padding: 10px 28px; background: #ffd23f; border: none; border-radius: 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="wrap">
+<canvas id="garden" width="1280" height="720"></canvas>
+<button id="endday" type="button">End Day (Space)</button>
+<div id="hint">Sunny Plot: plant seeds, water them, harvest when ripe, shoo aphids before nightfall. 14 days, Spring + Summer.</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+<script>
+  document.getElementById('endday').addEventListener('click', () => {
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+  });
+</script>
+</body>
+</html>
